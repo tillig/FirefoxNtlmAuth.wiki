@@ -1,7 +1,7 @@
-# Finding the Tools Menu #
+# Finding the Tools Menu
 The new Firefox UI doesn't display the old File/Edit/Tools menu bar by default. Push the `Alt` key to make it show up. `Alt+T` will open the Tools menu directly.
 
-# Adding Sites #
+# Adding Sites
 
 When adding a site to the list of integrated-authentication-enabled sites, it may at first appear to not be working. This is usually because the site entered isn't actually the site that is asking Firefox for your credentials. Here are some tips to help you get it working:
 
@@ -12,12 +12,28 @@ When adding a site to the list of integrated-authentication-enabled sites, it ma
   * **Consider enabling non-FQDN pass-through**. If you're just trying to enable pass-through for sites on your local domain, click the checkbox at the bottom for enabling pass-through on all non-FQDN sites. That way, if you only specify the hostname (`sharepoint`) without the full domain (`sharepoint.mylocaldomain.com`) you'll get pass-through auth without having to list every single local site.
   * **Look at what the authorization box asks for.** Try logging into the site before adding it to the list of NTLM-enabled sites. The box that pops up ("Authentication Required") and asks for your username and password should have a line at the top that says "Enter username and password for <site URL>" and show you the URL to the site asking for credentials. That is what you should put in the list of NTLM-enabled sites.
 
-# Enabling Pass-Through for All Local Sites #
+# Enabling Pass-Through for All Local Sites
 If you are on a local network (home, work) with a lot of sites where you might have them addressed by the non-fully-qualified-name (`http://mysite`) or the fully qualified name (`http://mysite.mydomain.local`) then you can get pass-through auth to work by doing these two steps:
   * **Add your domain to the list.** Don't include a protocol or a server name. Using the example above, you'd add `mydomain.local` to the list.
   * **Check the "Enable pass-through on all non-FQDN sites" box.** You'll see this at the bottom of the dialog.
 
-# Behind the Scenes #
+# If You Already Manually Configured Settings...
+
+**For more advanced Firefox users**, if you have already configured settings in one of these Firefox keys...
+
+```
+network.negotiate-auth.trusted-uris
+network.negotiate-auth.delegation-uris
+network.automatic-ntlm-auth.trusted-uris
+```
+
+...you **may lose settings the first time you use this add-on.** This add-on keeps these settings synchronized (to keep things simple) and primarily keys off the `network.automatic-ntlm-auth.trusted-uris` setting. On first run of the add-on, everything gets synchronized with that value. If you have different values in the other keys, those values may be lost.
+
+**If you have a complex setup that requires different settings in different keys, this add-on isn't for you.** If you're in that situation, you're already advanced enough to not really need this add-on anyway.
+
+**If you don't know what any of this means** you're probably *just fine* to use the add-on.
+
+# Behind the Scenes
 
 When you add a site to the list of integrated-authentication-enabled sites it allows Firefox to start using pass-through authentication on that site. It uses the [integrated authentication configuration keys](https://developer.mozilla.org/en/Integrated_Authentication) already built into Firefox. As such, the URLs entered can't use wildcards or special formatting - they need to be what Firefox expects.
 
@@ -42,7 +58,7 @@ network.automatic-ntlm-auth.allow-non-fqdn
 
 **IMPORTANT: This add-on does not actually DO the authentication.** Firefox itself already has built-in NTLM (Windows pass-through) and other integrated authentication, it's just not obvious how to get it to work. This add-on makes it easy to configure Firefox to use its already-existing features, but _it does not do the authentication proper_.
 
-# If You Can't See The Menu... #
+# If You Can't See The Menu...
 
 If you are having trouble finding the menu from the add-on, here are some troubleshooting steps:
 
