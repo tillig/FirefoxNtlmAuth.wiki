@@ -1,3 +1,9 @@
+:warning: **Firefox Forcing Deprecation of This Plugin**
+
+Firefox is updating its plugin model to WebExtensions [so you can no longer access application settings](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Comparison_with_the_Add-on_SDK#Settings). Given all this plugin does is modify app settings using a nicer UI, this effectively deprecates my plugin as soon as WebExtensions are the only plugins supported. This appears to be happening around the Firefox 52 / 53 timeframe. There's nothing I can do about it, so... sorry. It's been a good run.
+
+---
+
 # Finding the Tools Menu
 The new Firefox UI doesn't display the old File/Edit/Tools menu bar by default. Push the `Alt` key to make it show up. `Alt+T` will open the Tools menu directly.
 
@@ -65,6 +71,7 @@ network.automatic-ntlm-auth.allow-non-fqdn
 If you are having trouble finding the menu from the add-on, here are some troubleshooting steps:
 
   * Make sure you hit the `Alt` key to see the `Tools` menu, or hit `Alt + T` to open the `Tools` menu directly. You should see "Integrated Authentication Sites" in that menu.
+  * If you use "Never Remember History" you may not see the entry in the `Tools` menu. Not sure why; this plugin doesn't access browser history.
   * If you don't see "Integrated Authentication Sites" in the `Tools` menu, try uninstalling the add-on and then reinstalling it.
   * If you still don't see it...
     * [Create a new Firefox profile](https://support.mozilla.org/en-US/kb/profile-manager-create-and-remove-firefox-profiles) just for testing that has no other add-ons or extensions installed. Install the add-on using that test profile and see if it shows up. If it does, it indicates there may be a problem with your Firefox profile.
